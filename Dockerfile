@@ -10,7 +10,7 @@
 # builds (--platform linux/amd64,linux/arm64) need no emulation.
 
 # ---------- 1. Frontend ----------
-FROM --platform=$BUILDPLATFORM oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a AS web
+FROM --platform=$BUILDPLATFORM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS web
 WORKDIR /src/web
 # Dependency layer first for caching; frozen lockfile, no lifecycle scripts.
 COPY web/package.json web/bun.lock web/bunfig.toml ./
@@ -20,7 +20,7 @@ COPY web/ ./
 RUN mkdir -p ../internal/webui/dist && bun run build
 
 # ---------- 2. Go binary ----------
-FROM --platform=$BUILDPLATFORM golang:1.27.3-alpine@sha256:b8c9b82affbbb82a020bbcf998dad2ba9516944ac7e883524642a481a9505e9c AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 WORKDIR /src
 ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local \
