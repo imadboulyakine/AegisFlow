@@ -49,7 +49,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Go (version from go.mod toolchain directive)
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           # govulncheck compiles in ~15 s. Reusing ci.yml's go.mod-keyed cache would race with it:
@@ -100,7 +100,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Go (version from go.mod toolchain directive)
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           cache: false # only the built osv-scanner binary is cached (below), not ~3 GB of modules
@@ -159,7 +159,7 @@ jobs:
           && github.event.repository.visibility == 'public'
           && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
           && hashFiles('bin/supply-chain/osv-scanner.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: bin/supply-chain/osv-scanner.sarif
           category: osv-scanner
@@ -285,7 +285,7 @@ jobs:
           && github.event.repository.visibility == 'public'
           && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
           && hashFiles('bin/supply-chain/grype-image.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: bin/supply-chain/grype-image.sarif
           category: grype-image
